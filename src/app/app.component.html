@@ -1,0 +1,15 @@
+<div class="layout">
+  <div class="sidebar">
+    @for (mode of modes; track mode) {
+      <div (click)="loadMode(mode)" [class.active]="mode === selectedMode">
+        {{ mode }}
+      </div>
+    }
+  </div>
+
+  <div class="content">
+    @if (selectedMode) {
+      <superTable [config]="tableConfig" [data]="tableData"> </superTable>
+    }
+  </div>
+</div>
