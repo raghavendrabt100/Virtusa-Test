@@ -1,0 +1,27 @@
+<div class="layout">
+  <!-- LEFT SIDEBAR -->
+  <div class="sidebar">
+    <h3 class="title">Super Table Modes</h3>
+
+    @for (mode of modes; track mode) {
+      <div
+        class="menu-item"
+        (click)="loadMode(mode)"
+        [class.active]="mode === selectedMode"
+      >
+        {{ mode }}
+      </div>
+    }
+  </div>
+
+  <!-- RIGHT CONTENT -->
+  <div class="content">
+    @if (selectedMode) {
+      <div class="header">
+        <h2>{{ selectedMode }} Mode</h2>
+      </div>
+
+      <superTable [config]="tableConfig" [data]="tableData"></superTable>
+    }
+  </div>
+</div>
